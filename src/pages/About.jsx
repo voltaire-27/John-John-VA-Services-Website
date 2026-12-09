@@ -1,9 +1,11 @@
-import SiteHeader from './SiteHeader.jsx'
+import { Link } from 'react-router-dom'
+import Navbar from '../layout/Navbar.jsx'
+import Footer from '../layout/Footer.jsx'
 
 export default function About() {
   return (
     <>
-      <SiteHeader currentPage="about" />
+      <Navbar currentPage="about" />
 
       <main>
         <section className="about-hero">
@@ -14,7 +16,7 @@ export default function About() {
               John &amp; John VA Services helps growing businesses take care of the
               digital details, so they can spend more time looking after their clients.
             </p>
-            <a className="btn" href="/#services">See how we can help</a>
+            <Link className="btn" to="/#services">See how we can help</Link>
           </div>
           <aside className="about-highlight" aria-label="What we help with">
             <span className="highlight-label">Behind-the-scenes support</span>
@@ -70,14 +72,11 @@ export default function About() {
         <section className="about-cta">
           <p className="eyebrow">READY FOR A HAND?</p>
           <h2>Let’s make your workday run a little smoother.</h2>
-          <a className="btn" href="/#start">Get started</a>
+          <Link className="btn" to="/#start">Get started</Link>
         </section>
       </main>
 
-      <footer>
-        <a className="logo" href="/">John &amp; John VA Services</a>
-        <a href="mailto:hello@johnandjohnva.com">hello@johnandjohnva.com</a>
-      </footer>
+      <Footer />
     </>
   )
 }

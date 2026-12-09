@@ -1,4 +1,6 @@
-import SiteHeader from './SiteHeader.jsx'
+import { Link } from 'react-router-dom'
+import Navbar from '../layout/Navbar.jsx'
+import Footer from '../layout/Footer.jsx'
 
 const SERVICES = [
   {
@@ -30,7 +32,7 @@ const SERVICES = [
 export default function Services() {
   return (
     <>
-      <SiteHeader currentPage="services" />
+      <Navbar currentPage="services" />
 
       <main>
         <section className="content-hero">
@@ -41,7 +43,7 @@ export default function Services() {
               We specialize in GoHighLevel (GHL), helping you set up your CRM, automate
               follow-ups, build funnels, and manage your customer journey in one place.
             </p>
-            <a className="btn" href="/#plans">Find your support plan</a>
+            <Link className="btn" to="/#plans">Find your support plan</Link>
           </div>
           <aside className="about-highlight">
             <span className="highlight-label">GoHighLevel specialists</span>
@@ -74,14 +76,11 @@ export default function Services() {
         <section className="about-cta">
           <p className="eyebrow">LET’S FIND YOUR FIT</p>
           <h2>Get GHL support that fits the way you work.</h2>
-          <a className="btn" href="/#plans">Explore monthly plans</a>
+          <Link className="btn" to="/#plans">Explore monthly plans</Link>
         </section>
       </main>
 
-      <footer>
-        <a className="logo" href="/">John &amp; John VA Services</a>
-        <a href="mailto:hello@johnandjohnva.com">hello@johnandjohnva.com</a>
-      </footer>
+      <Footer />
     </>
   )
 }

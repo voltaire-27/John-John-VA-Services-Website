@@ -1,4 +1,6 @@
-import SiteHeader from './SiteHeader.jsx'
+import { Link } from 'react-router-dom'
+import Navbar from '../layout/Navbar.jsx'
+import Footer from '../layout/Footer.jsx'
 
 const PROJECT_TYPES = [
   {
@@ -24,7 +26,7 @@ const PROJECT_TYPES = [
 export default function Projects() {
   return (
     <>
-      <SiteHeader currentPage="projects" />
+      <Navbar currentPage="projects" />
 
       <main>
         <section className="content-hero">
@@ -35,7 +37,7 @@ export default function Projects() {
               Every business has a few behind-the-scenes tasks that could work better.
               Here are some of the practical projects we can help you move forward.
             </p>
-            <a className="btn" href="/#start">Talk about a project</a>
+            <Link className="btn" to="/#start">Talk about a project</Link>
           </div>
           <aside className="about-highlight">
             <span className="highlight-label">A good place to start</span>
@@ -69,14 +71,11 @@ export default function Projects() {
         <section className="about-cta">
           <p className="eyebrow">HAVE SOMETHING ELSE IN MIND?</p>
           <h2>Tell us what would make work easier for you.</h2>
-          <a className="btn" href="/#start">Start a conversation</a>
+          <Link className="btn" to="/#start">Start a conversation</Link>
         </section>
       </main>
 
-      <footer>
-        <a className="logo" href="/">John &amp; John VA Services</a>
-        <a href="mailto:hello@johnandjohnva.com">hello@johnandjohnva.com</a>
-      </footer>
+      <Footer />
     </>
   )
 }
