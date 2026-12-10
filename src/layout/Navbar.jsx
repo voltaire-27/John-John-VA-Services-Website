@@ -6,8 +6,7 @@ const LINKS = [
   ['About', 'about', '/about'],
   ['Projects', 'projects', '/projects'],
   ['Services', 'services', '/services'],
-  ['Testimonial', 'testimonial', '/#testimonial'],
-  ['Package', 'plans', '/#plans'],
+  ['Packages', 'plans', '/#plans'],
 ]
 
 export default function Navbar({ currentPage = 'home' }) {

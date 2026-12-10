@@ -6,13 +6,13 @@ const SERVICES = [
   {
     number: '01',
     title: 'GoHighLevel setup',
-    description: 'Get your GoHighLevel (GHL) account organised around the way your business handles leads and customers.',
+    description: 'Set up GoHighLevel (GHL) around your new or growing business, with a clear place for contacts, opportunities, and customer details.',
     details: ['Account and CRM configuration', 'Contact organisation', 'Sales pipeline setup'],
   },
   {
     number: '02',
     title: 'Workflows and follow-up',
-    description: 'Use GHL automations to keep enquiries moving and make routine follow-up more consistent.',
+    description: 'Build timely, consistent follow-up so new enquiries have a clear next step as your lead volume grows.',
     details: ['Lead response workflows', 'Reminders and task automation', 'Email and SMS sequences'],
   },
   {
@@ -38,16 +38,17 @@ export default function Services() {
         <section className="content-hero">
           <div>
             <p className="eyebrow">OUR SERVICES</p>
-            <h1>GoHighLevel support built around your business.</h1>
+            <h1>GoHighLevel setup for new and growing businesses.</h1>
             <p className="lead">
-              We specialize in GoHighLevel (GHL), helping you set up your CRM, automate
-              follow-ups, build funnels, and manage your customer journey in one place.
+              We help startups and newly launched businesses build a stronger lead system
+              with GHL—organizing contacts, connecting lead capture, and setting up follow-up
+              workflows that can expand with the business.
             </p>
             <Link className="btn" to="/#plans">Find your support plan</Link>
           </div>
           <aside className="about-highlight">
-            <span className="highlight-label">GoHighLevel specialists</span>
-            <p className="highlight-title">A clearer system for every lead and customer.</p>
+            <span className="highlight-label">Built for your next stage</span>
+            <p className="highlight-title">Turn disconnected steps into one lead journey.</p>
             <ul>
               <li>CRM and pipeline setup</li>
               <li>Workflows and follow-up</li>
@@ -58,7 +59,7 @@ export default function Services() {
 
         <section className="section">
           <p className="eyebrow">HOW WE CAN HELP</p>
-          <h2>Make more of your GoHighLevel account</h2>
+          <h2>Build the GoHighLevel system your business needs now</h2>
           <div className="service-grid">
             {SERVICES.map((service) => (
               <article className="service-card" key={service.number}>
@@ -75,7 +76,7 @@ export default function Services() {
 
         <section className="about-cta">
           <p className="eyebrow">LET’S FIND YOUR FIT</p>
-          <h2>Get GHL support that fits the way you work.</h2>
+          <h2>Start with the essentials. Expand your system as you grow.</h2>
           <Link className="btn" to="/#plans">Explore monthly plans</Link>
         </section>
       </main>

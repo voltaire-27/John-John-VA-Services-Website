@@ -7,20 +7,20 @@ import Services from './pages/Services.jsx'
 
 const PAGE_META = {
   '/': {
-    title: 'John & John VA Services',
-    description: 'Website development, basic automation, CRM setup and social media handling on a simple monthly retainer.',
+    title: 'GoHighLevel Setup for Startups | John & John VA Services',
+    description: 'GoHighLevel setup for startups and growing businesses: lead capture, CRM pipelines, follow-up automation, and systems built to scale.',
   },
   '/about': {
     title: 'About | John & John VA Services',
-    description: 'Learn how John & John VA Services helps growing businesses simplify their websites, CRM, automations and social media.',
+    description: 'Meet John & John VA Services and learn how we set up GoHighLevel lead systems for newly launched and growing businesses.',
   },
   '/projects': {
-    title: 'Projects | John & John VA Services',
-    description: 'Explore practical website, CRM, and automation projects John & John VA Services can help your business with.',
+    title: 'GHL Projects | John & John VA Services',
+    description: 'Explore example GoHighLevel setup concepts for lead capture, CRM pipelines, and follow-up automation.',
   },
   '/services': {
-    title: 'John & John VA Services',
-    description: 'GoHighLevel (GHL) setup, CRM and pipeline configuration, workflow automation, funnels, websites, and calendars from John & John VA Services.',
+    title: 'GoHighLevel Setup | John & John VA Services',
+    description: 'GoHighLevel setup for startups and growing businesses, including lead capture, CRM pipelines, follow-up automation, funnels, and calendars.',
   },
 }
 

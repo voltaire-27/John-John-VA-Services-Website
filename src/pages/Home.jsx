@@ -4,13 +4,13 @@ import Navbar from '../layout/Navbar.jsx'
 import Footer from '../layout/Footer.jsx'
 
 // Edit prices, features and copy here.
-const CONTACT_EMAIL = 'hello@johnandjohnva.com'
+const CONTACT_EMAIL = 'johnandjohnvaservices@gmail.com'
 
 const SERVICES = [
-  ['Website development', 'Clean, fast sites that explain what you do and make it easy to get in touch.'],
-  ['CRM setup', 'Your contacts, leads and pipeline organised in one platform you can actually use.'],
-  ['Basic automation', 'Follow-ups, reminders and forms that run on their own, so nothing slips.'],
-  ['Social media handling', 'Scheduled posts, replies and monthly reporting, handled for you.'],
+  ['GoHighLevel setup', 'Get your GHL account configured around your business, customers, and goals.'],
+  ['CRM and lead pipelines', 'Keep contacts and opportunities organized with clear stages from enquiry to customer.'],
+  ['Lead capture and funnels', 'Connect forms, landing pages, and calendars to your GHL contacts and pipeline.'],
+  ['Automated follow-up', 'Set up reminders and email or SMS workflows to help every new enquiry get a timely response.'],
 ]
 
 const PLANS = [
@@ -18,22 +18,22 @@ const PLANS = [
     id: 'starter',
     name: 'Starter',
     price: 200,
-    blurb: 'For businesses getting set up.',
-    features: ['Up to 10 hours per month', 'One-page website upkeep', 'CRM setup and maintenance', 'Email support, 2 day response'],
+    blurb: 'For newly launched businesses building their foundation.',
+    features: ['Up to 10 hours per month', 'GHL account and pipeline setup', 'Lead capture form and calendar', 'Email support, 2 day response'],
   },
   {
     id: 'growth',
     name: 'Growth',
     price: 400,
-    blurb: 'For businesses ready to scale.',
-    features: ['Up to 25 hours per month', 'Website updates and new pages', 'Automation workflows', 'Social media on 2 platforms', 'Monthly progress report'],
+    blurb: 'For businesses ready to grow their lead system.',
+    features: ['Up to 25 hours per month', 'GHL funnels and website updates', 'Lead follow-up workflows', 'Pipeline and calendar improvements', 'Monthly progress report'],
   },
   {
     id: 'dedicated',
     name: 'Dedicated',
     price: 600,
-    blurb: 'Your own VA, working to your schedule.',
-    features: ['Up to 60 hours per month', 'Everything in Growth', 'Social media on all platforms', 'Same-day response', 'Weekly check-in call'],
+    blurb: 'Ongoing GHL support as your business expands.',
+    features: ['Up to 60 hours per month', 'Everything in Growth', 'Advanced workflow and pipeline support', 'Same-day response', 'Weekly check-in call'],
   },
 ]
 
@@ -49,7 +49,7 @@ export default function Home() {
     e.preventDefault()
     // Connect this to your email service, CRM form or backend.
     const body = `Name: ${form.name}%0D%0ABusiness: ${form.business}%0D%0APlan: ${plan.name} ($${plan.price}/month)`
-    window.open(`mailto:${CONTACT_EMAIL}?subject=New ${plan.name} retainer enquiry&body=${body}`)
+    window.open(`mailto:${CONTACT_EMAIL}?subject=New ${plan.name} GHL support enquiry&body=${body}`)
     setSent(true)
   }
 
@@ -60,23 +60,23 @@ export default function Home() {
       <main id="top">
         <section className="hero">
           <h1>
-            Reliable virtual assistants for growing businesses.
+            Build a stronger lead system with GoHighLevel.
           </h1>
           <p className="lead">
-            John &amp; John VA Services sets up and looks after your website, CRM,
-            automations and social media for one simple monthly retainer.
+            We help newly launched and growing businesses set up GoHighLevel to capture
+            and organize leads, automate follow-up, and build systems ready to grow.
           </p>
           <div className="actions">
             {/* <a className="btn" href="#plans">See monthly plans</a>  */}
-            <a className="btn ghost" href="#services">What we do</a>
+            <a className="btn ghost" href="#services">Explore GHL services</a>
           </div>
         </section>
 
         <section id="about" className="section">
           <h2>About John &amp; John</h2>
           <p className="sub">
-            We help growing businesses stay organised, keep their online presence up to date,
-            and build simple systems that make day-to-day work easier.
+            We help startups build a practical GoHighLevel foundation, connecting lead
+            capture, contact management, follow-up, and booking in one system.
           </p>
           <Link className="btn ghost about-link" to="/about">
             Meet John &amp; John
@@ -86,13 +86,13 @@ export default function Home() {
         <section id="projects" className="section">
           <h2>Projects</h2>
           <p className="sub">
-            Explore the practical projects we can take on to make your day-to-day work easier.
+            See example GoHighLevel setups for organizing leads and supporting the next stage of business growth.
           </p>
           <Link className="btn ghost about-link" to="/projects">Explore projects</Link>
         </section>
 
         <section id="services" className="section">
-          <h2>What we take off your plate</h2>
+          <h2>GoHighLevel systems for your next stage</h2>
           <ul className="services">
             {SERVICES.map(([title, text]) => (
               <li key={title}>
@@ -104,18 +104,19 @@ export default function Home() {
           <Link className="btn ghost about-link" to="/services">Explore our services</Link>
         </section>
 
-           <section id="testimonial" className="section">
-          <h2>What our clients say</h2>
-          <blockquote className="testimonial">
-            “John &amp; John gave us the support and structure we needed to focus on our clients
-            instead of our admin.”
-          </blockquote>
+        <section id="ghl-system" className="section">
+          <h2>Connect the steps from new lead to next action</h2>
+          <p className="sub">
+            GoHighLevel can bring lead forms, contact records, pipeline stages, calendars,
+            and follow-up workflows together. We help configure those pieces to match how
+            your business works today and where you want it to go.
+          </p>
         </section>
 
         <section id="plans" className="section">
-          <h2>Choose a monthly retainer</h2>
-          <p className="sub">Pick the plan that fits. Change or cancel with 30 days' notice.</p>
-          <div className="plans" role="radiogroup" aria-label="Retainer plans">
+          <h2>Choose your GHL support plan</h2>
+          <p className="sub">Start with the setup you need now, then adjust support as your systems and leads grow. Change or cancel with 30 days' notice.</p>
+          <div className="plans" role="radiogroup" aria-label="GHL support plans">
             {PLANS.map((p) => (
               <button
                 key={p.id}
@@ -142,7 +143,7 @@ export default function Home() {
 
         <section id="start" className="section start">
           <div>
-            <h2>Start your {plan.name} retainer</h2>
+            <h2>Talk about your {plan.name} GHL setup</h2>
             <p className="sub">
               Tell us a little about your business. We'll reply within one business day
               to confirm your plan and book your kickoff call.
@@ -150,7 +151,7 @@ export default function Home() {
             <div className="summary">
               <span>Your plan</span>
               <strong>{plan.name}</strong>
-              <span>Monthly retainer</span>
+              <span>Monthly support</span>
               <strong>${plan.price.toLocaleString()}</strong>
             </div>
           </div>

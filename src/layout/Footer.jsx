@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-const CONTACT_EMAIL = 'hello@johnandjohnva.com'
+const CONTACT_EMAIL = 'johnandjohnvaservices@gmail.com'
 
 export default function Footer() {
   return (

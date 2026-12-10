@@ -5,21 +5,21 @@ import Footer from '../layout/Footer.jsx'
 const PROJECT_TYPES = [
   {
     number: '01',
-    title: 'A clearer website',
-    description: 'Refresh key pages, improve the wayfinding, and make it easy for visitors to get in touch.',
-    services: 'Website development',
+    title: 'A GoHighLevel foundation',
+    description: 'Configure a new business account with organized contacts, a practical sales pipeline, and essential booking tools.',
+    services: 'GHL account and CRM setup',
   },
   {
     number: '02',
-    title: 'A more useful CRM',
-    description: 'Organise contacts and leads into a simple pipeline that is easier to keep up to date.',
-    services: 'CRM setup',
+    title: 'Lead capture into one pipeline',
+    description: 'Connect landing pages and enquiry forms to the CRM so new leads have a clear place and next step.',
+    services: 'GHL forms, funnels, and pipelines',
   },
   {
     number: '03',
-    title: 'Follow-ups on autopilot',
-    description: 'Connect forms, reminders, and routine follow-ups so fewer important details get missed.',
-    services: 'Basic automation',
+    title: 'Consistent lead follow-up',
+    description: 'Set up response workflows, reminders, and booking confirmations to support a more consistent lead journey.',
+    services: 'GHL workflows and calendars',
   },
 ]
 
@@ -32,29 +32,30 @@ export default function Projects() {
         <section className="content-hero">
           <div>
             <p className="eyebrow">PROJECTS</p>
-            <h1>Small improvements. Smoother days.</h1>
+            <h1>GHL systems for businesses ready to grow.</h1>
             <p className="lead">
-              Every business has a few behind-the-scenes tasks that could work better.
-              Here are some of the practical projects we can help you move forward.
+              See example GoHighLevel setup concepts for startups that want to capture
+              more leads, organize their systems, and prepare for their next stage.
             </p>
             <Link className="btn" to="/#start">Talk about a project</Link>
           </div>
           <aside className="about-highlight">
-            <span className="highlight-label">A good place to start</span>
-            <p className="highlight-title">Pick one thing that’s slowing you down.</p>
+            <span className="highlight-label">Start with the essentials</span>
+            <p className="highlight-title">Give every new lead a clear next step.</p>
             <ul>
-              <li>We learn how you work now</li>
-              <li>We agree on a useful next step</li>
-              <li>We set it up to fit your business</li>
+              <li>Capture enquiries in one place</li>
+              <li>See progress in a simple pipeline</li>
+              <li>Connect follow-up and booking</li>
             </ul>
           </aside>
         </section>
 
         <section className="section">
-          <p className="eyebrow">WAYS WE CAN HELP</p>
-          <h2>Project ideas to get you started</h2>
+          <p className="eyebrow">GHL PROJECT IDEAS</p>
+          <h2>Systems to support your next stage</h2>
           <p className="sub">
-            These are examples of the kinds of work we offer, not published client case studies.
+            These are example project concepts, not published client case studies. Each setup
+            is planned around the business, its leads, and the processes it needs.
           </p>
           <div className="project-grid">
             {PROJECT_TYPES.map((project) => (
