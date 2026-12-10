@@ -6,7 +6,7 @@ const LINKS = [
   ['About', 'about', '/about'],
   ['Projects', 'projects', '/projects'],
   ['Services', 'services', '/services'],
-  ['Packages', 'plans', '/#plans'],
+  ['Plans', 'plans', '/#plans'],
 ]
 
 export default function Navbar({ currentPage = 'home' }) {
@@ -36,7 +36,7 @@ export default function Navbar({ currentPage = 'home' }) {
             {label}
           </Link>
         ))}
-        <Link className="btn small" to="/#start" onClick={() => setMenuOpen(false)}>Get started</Link>
+        <Link className="btn small" to="/#plans" onClick={() => setMenuOpen(false)}>Get started</Link>
       </nav>
     </header>
   )

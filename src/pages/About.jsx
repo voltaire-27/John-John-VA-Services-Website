@@ -153,7 +153,7 @@ export default function About() {
         <section className="about-cta">
           <p className="eyebrow">READY FOR A HAND?</p>
           <h2>Let’s make your workday run a little smoother.</h2>
-          <Link className="btn" to="/#start">Get started</Link>
+          <Link className="btn" to="/#plans">Get started</Link>
         </section>
       </main>
 

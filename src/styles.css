@@ -111,18 +111,19 @@ h1, h2, h3, .logo, .price, .plan-name { font-family: var(--display); letter-spac
 .services p { color: var(--mute); max-width: 52ch; }
 
 .plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 40px; }
-.plan { display: flex; flex-direction: column; text-align: left; padding: 32px; border: 1.5px solid var(--line); border-radius: 20px;
-  background: var(--bg); color: var(--fg); font: inherit; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.plan { display: flex; flex-direction: column; align-items: stretch; padding: 32px; border: 1.5px solid var(--line); border-radius: 20px;
+  background: var(--bg); color: var(--fg); transition: background .25s, color .25s, border-color .25s; }
 .plan:hover { border-color: var(--blue); }
-.plan.on { background: var(--blue); color: var(--fg); border-color: var(--blue); }
-.plan.on .plan-blurb, .plan.on .price small { opacity: 1; }
 .plan-name { font-size: 1.5rem; font-weight: 700; }
 .plan-blurb { opacity: .65; font-size: .95rem; margin-top: 4px; }
 .price { font-size: 3rem; font-weight: 700; margin: 28px 0 20px; line-height: 1; }
 .price small { font: 400 1rem var(--body); opacity: .65; margin-left: 4px; letter-spacing: 0; }
 .plan ul { list-style: none; padding: 0; display: grid; gap: 10px; flex: 1; font-size: .95rem; }
 .plan ul li { padding-top: 10px; border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 20%, transparent); }
-.pick { margin-top: 28px; font-weight: 500; }
+.package-booking-action { display: flex; justify-content: center; margin-top: 24px; }
+.package-booking { display: grid; gap: 12px; max-width: 36rem; }
+.package-booking p { color: var(--mute); font-size: .85rem; }
+.package-booking-link { align-self: flex-start; }
 
 .start { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
 .summary { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin-top: 32px; padding: 20px 0; border-block: 1px solid var(--line); }

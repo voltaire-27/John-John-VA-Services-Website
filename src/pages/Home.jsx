@@ -1,10 +1,8 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navbar from '../layout/Navbar.jsx'
 import Footer from '../layout/Footer.jsx'
-
-// Edit prices, features and copy here.
-const CONTACT_EMAIL = 'johnandjohnvaservices@gmail.com'
+import ConsultationBookingButton from '../components/ConsultationBookingButton.jsx'
+import { PACKAGES } from '../config/packages.js'
 
 const SERVICES = [
   ['GoHighLevel setup', 'Get your GHL account configured around your business, customers, and goals.'],
@@ -13,46 +11,7 @@ const SERVICES = [
   ['Automated follow-up', 'Set up reminders and email or SMS workflows to help every new enquiry get a timely response.'],
 ]
 
-const PLANS = [
-  {
-    id: 'starter',
-    name: 'Starter',
-    price: 200,
-    blurb: 'For newly launched businesses building their foundation.',
-    features: ['Up to 10 hours per month', 'GHL account and pipeline setup', 'Lead capture form and calendar', 'Email support, 2 day response'],
-  },
-  {
-    id: 'growth',
-    name: 'Growth',
-    price: 400,
-    blurb: 'For businesses ready to grow their lead system.',
-    features: ['Up to 25 hours per month', 'GHL funnels and website updates', 'Lead follow-up workflows', 'Pipeline and calendar improvements', 'Monthly progress report'],
-  },
-  {
-    id: 'dedicated',
-    name: 'Dedicated',
-    price: 600,
-    blurb: 'Ongoing GHL support as your business expands.',
-    features: ['Up to 60 hours per month', 'Everything in Growth', 'Advanced workflow and pipeline support', 'Same-day response', 'Weekly check-in call'],
-  },
-]
-
 export default function Home() {
-  const [planId, setPlanId] = useState('growth')
-  const [form, setForm] = useState({ name: '', email: '', business: '' })
-  const [sent, setSent] = useState(false)
-  const plan = PLANS.find((p) => p.id === planId)
-
-  const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
-
-  const submit = (e) => {
-    e.preventDefault()
-    // Connect this to your email service, CRM form or backend.
-    const body = `Name: ${form.name}%0D%0ABusiness: ${form.business}%0D%0APlan: ${plan.name} ($${plan.price}/month)`
-    window.open(`mailto:${CONTACT_EMAIL}?subject=New ${plan.name} GHL support enquiry&body=${body}`)
-    setSent(true)
-  }
-
   return (
     <>
       <Navbar />
@@ -75,8 +34,9 @@ export default function Home() {
         <section id="about" className="section">
           <h2>About John &amp; John</h2>
           <p className="sub">
-            We help startups build a practical GoHighLevel foundation, connecting lead
-            capture, contact management, follow-up, and booking in one system.
+            We help startups and small businesses get more from GoHighLevel. From
+            organizing leads and setting up pipelines to automating follow-ups, we build
+            practical systems tailored to your workflow, with personal support at every step.
           </p>
           <Link className="btn ghost about-link" to="/about">
             Meet John &amp; John
@@ -114,69 +74,27 @@ export default function Home() {
         </section>
 
         <section id="plans" className="section">
-          <h2>Choose your GHL support plan</h2>
-          <p className="sub">Start with the setup you need now, then adjust support as your systems and leads grow. Change or cancel with 30 days' notice.</p>
-          <div className="plans" role="radiogroup" aria-label="GHL support plans">
-            {PLANS.map((p) => (
-              <button
-                key={p.id}
-                role="radio"
-                aria-checked={p.id === planId}
-                className={`plan ${p.id === planId ? 'on' : ''}`}
-                onClick={() => setPlanId(p.id)}
-              >
-                <span className="plan-name">{p.name}</span>
-                <span className="plan-blurb">{p.blurb}</span>
+          <h2>GHL support plans</h2>
+          <p className="sub">Explore our support options, then book a consultation to discuss what fits your business.</p>
+          <div className="plans">
+            {PACKAGES.map((item) => (
+              <article key={item.id} className="plan">
+                <span className="plan-name">{item.name}</span>
+                <span className="plan-blurb">{item.blurb}</span>
                 <span className="price">
-                  ${p.price.toLocaleString()}<small>/month</small>
+                  ${item.price.toLocaleString()}<small>/month</small>
                 </span>
                 <ul>
-                  {p.features.map((f) => <li key={f}>{f}</li>)}
+                  {item.features.map((feature) => <li key={feature}>{feature}</li>)}
                 </ul>
-                <span className="pick">{p.id === planId ? 'Selected' : 'Select plan'}</span>
-              </button>
+              </article>
             ))}
           </div>
-        </section>
-
-     
-
-        <section id="start" className="section start">
-          <div>
-            <h2>Talk about your {plan.name} GHL setup</h2>
-            <p className="sub">
-              Tell us a little about your business. We'll reply within one business day
-              to confirm your plan and book your kickoff call.
-            </p>
-            <div className="summary">
-              <span>Your plan</span>
-              <strong>{plan.name}</strong>
-              <span>Monthly support</span>
-              <strong>${plan.price.toLocaleString()}</strong>
-            </div>
+          <div className="package-booking-action">
+            <ConsultationBookingButton />
           </div>
-
-          {sent ? (
-            <div className="thanks" role="status">
-              <h3>Request sent</h3>
-              <p>Thanks, {form.name || 'there'}. We'll be in touch about your {plan.name} plan shortly.</p>
-              <button className="btn ghost" onClick={() => setSent(false)}>Send another request</button>
-            </div>
-          ) : (
-            <form onSubmit={submit}>
-              <label>Full name
-                <input required value={form.name} onChange={set('name')} autoComplete="name" />
-              </label>
-              <label>Email
-                <input required type="email" value={form.email} onChange={set('email')} autoComplete="email" />
-              </label>
-              <label>Business name
-                <input required value={form.business} onChange={set('business')} autoComplete="organization" />
-              </label>
-              <button className="btn" type="submit">Request {plan.name} plan</button>
-            </form>
-          )}
         </section>
+
       </main>
 
       <Footer />

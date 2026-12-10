@@ -37,7 +37,7 @@ export default function Projects() {
               See example GoHighLevel setup concepts for startups that want to capture
               more leads, organize their systems, and prepare for their next stage.
             </p>
-            <Link className="btn" to="/#start">Talk about a project</Link>
+            <Link className="btn" to="/#plans">Talk about a project</Link>
           </div>
           <aside className="about-highlight">
             <span className="highlight-label">Start with the essentials</span>
@@ -72,7 +72,7 @@ export default function Projects() {
         <section className="about-cta">
           <p className="eyebrow">HAVE SOMETHING ELSE IN MIND?</p>
           <h2>Tell us what would make work easier for you.</h2>
-          <Link className="btn" to="/#start">Start a conversation</Link>
+          <Link className="btn" to="/#plans">Start a conversation</Link>
         </section>
       </main>
 

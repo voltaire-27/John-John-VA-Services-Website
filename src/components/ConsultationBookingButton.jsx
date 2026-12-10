@@ -1,0 +1,27 @@
+import { getConsultationBookingUrl, getConsultationContactUrl } from '../config/packages.js'
+
+export default function ConsultationBookingButton() {
+  const bookingUrl = getConsultationBookingUrl()
+  if (!bookingUrl) {
+    return (
+      <div className="package-booking">
+        <p>Online scheduling is not configured yet. Email us to discuss a consultation.</p>
+        <a className="btn ghost" href={getConsultationContactUrl()}>
+          Email us
+        </a>
+      </div>
+    )
+  }
+
+  return (
+    <a
+      className="btn package-booking-link"
+      href={bookingUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Book Consultation"
+    >
+      Book Consultation
+    </a>
+  )
+}
