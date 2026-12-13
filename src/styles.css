@@ -396,6 +396,41 @@ body { min-width: 320px; }
 .mailing-submit { justify-self: start; }
 .mailing-submit:disabled { cursor: not-allowed; opacity: .56; transform: none; box-shadow: none; }
 .mailing-status { min-height: 1.4em; color: var(--mute); font-size: .88rem; }
+.mailing-toast {
+  position: fixed;
+  z-index: 10;
+  inset-inline-end: clamp(16px, 4vw, 40px);
+  inset-block-end: clamp(16px, 4vw, 40px);
+  display: flex;
+  max-width: min(28rem, calc(100vw - 32px));
+  align-items: center;
+  gap: 20px;
+  padding: 16px 18px;
+  border-inline-start: 3px solid var(--orange);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  color: var(--fg);
+  box-shadow: var(--shadow-soft);
+  animation: mailing-toast-in .22s ease-out both;
+}
+.mailing-toast-close {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mute);
+  font: 1.4rem/1 var(--body);
+  cursor: pointer;
+}
+.mailing-toast-close:hover { background: var(--blue-soft); color: var(--fg); }
+@keyframes mailing-toast-in {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
 
 .about-cta {
   margin-block: clamp(32px, 6vw, 72px);

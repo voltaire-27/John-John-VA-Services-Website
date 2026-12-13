@@ -1,8 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function MailingList() {
-  const [status, setStatus] = useState('')
+  const [status, setStatus] = useState(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  useEffect(() => {
+    if (status?.type !== 'success') return undefined
+    const timer = window.setTimeout(() => setStatus(null), 6000)
+    return () => window.clearTimeout(timer)
+  }, [status])
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -16,7 +22,7 @@ export default function MailingList() {
     const website = String(formData.get('website') ?? '').trim()
 
     setIsSubmitting(true)
-    setStatus('')
+      setStatus(null)
 
     try {
       const response = await fetch('/api/newsletter', {
@@ -34,9 +40,9 @@ export default function MailingList() {
 
       if (!response.ok) throw new Error('The mailing list endpoint did not accept the form.')
       form.reset()
-      setStatus('Thanks for signing up.')
+      setStatus({ type: 'success', message: 'Thank you for joining the mailing list!' })
     } catch {
-      setStatus('We couldn’t submit your sign-up right now. Please try again in a moment.')
+      setStatus({ type: 'error', message: 'We couldn’t submit your sign-up right now. Please try again in a moment.' })
     } finally {
       setIsSubmitting(false)
     }
@@ -74,10 +80,16 @@ export default function MailingList() {
             <button className="btn mailing-submit" type="submit" disabled={isSubmitting}>
               {isSubmitting ? 'Joining…' : 'Join the mailing list'}
             </button>
-            <p className="mailing-status" role="status" aria-live="polite">{status}</p>
+            <p className="mailing-status" role="alert" aria-live="polite">{status?.type === 'error' ? status.message : ''}</p>
           </form>
         </div>
       </div>
+      {status?.type === 'success' && (
+        <div className="mailing-toast" role="status" aria-live="polite" aria-atomic="true">
+          <span>{status.message}</span>
+          <button className="mailing-toast-close" type="button" aria-label="Dismiss confirmation" onClick={() => setStatus(null)}>×</button>
+        </div>
+      )}
     </section>
   )
 }
