@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Navbar from '../layout/Navbar.jsx'
 import Footer from '../layout/Footer.jsx'
+import LeadJourney from '../components/LeadJourney.jsx'
 
 const SERVICES = [
   {
@@ -34,7 +35,7 @@ export default function Services() {
     <>
       <Navbar currentPage="services" />
 
-      <main>
+      <main id="main-content" tabIndex="-1">
         <section className="content-hero">
           <div>
             <p className="eyebrow">OUR SERVICES</p>
@@ -46,15 +47,15 @@ export default function Services() {
             </p>
             <Link className="btn" to="/#plans">Find your support plan</Link>
           </div>
-          <aside className="about-highlight">
-            <span className="highlight-label">Built for your next stage</span>
-            <p className="highlight-title">Turn disconnected steps into one lead journey.</p>
-            <ul>
-              <li>CRM and pipeline setup</li>
-              <li>Workflows and follow-up</li>
-              <li>Websites, funnels, and calendars</li>
-            </ul>
-          </aside>
+          <LeadJourney
+            label="Built for your next stage"
+            title="Connect the parts of your lead system."
+            steps={[
+              ['Organize', 'CRM and pipeline setup'],
+              ['Connect', 'Workflows and follow-up'],
+              ['Book', 'Websites, funnels, and calendars'],
+            ]}
+          />
         </section>
 
         <section className="section">

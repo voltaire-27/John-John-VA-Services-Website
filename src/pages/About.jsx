@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Navbar from '../layout/Navbar.jsx'
 import Footer from '../layout/Footer.jsx'
+import LeadJourney from '../components/LeadJourney.jsx'
 
 const FOUNDERS = [
   {
@@ -45,7 +46,7 @@ export default function About() {
     <>
       <Navbar currentPage="about" />
 
-      <main>
+      <main id="main-content" tabIndex="-1">
         <section className="about-hero">
           <div className="about-hero-copy">
             <p className="eyebrow">A LITTLE ABOUT US</p>
@@ -56,15 +57,15 @@ export default function About() {
             </p>
             <Link className="btn" to="/#services">Explore GHL services</Link>
           </div>
-          <aside className="about-highlight" aria-label="What we help with">
-            <span className="highlight-label">A practical GHL foundation</span>
-            <p className="highlight-title">From first enquiry to organized follow-up.</p>
-            <ul>
-              <li>Lead capture connected to your CRM</li>
-              <li>A pipeline that shows the next step</li>
-              <li>Follow-up and booking workflows</li>
-            </ul>
-          </aside>
+          <LeadJourney
+            label="A practical GHL foundation"
+            title="A clearer path from enquiry to follow-up."
+            steps={[
+              ['Capture', 'Lead capture connected to your CRM'],
+              ['Organize', 'A pipeline that shows the next step'],
+              ['Follow through', 'Follow-up and booking workflows'],
+            ]}
+          />
         </section>
 
         <section className="section about-story">
