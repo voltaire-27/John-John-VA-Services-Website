@@ -11,7 +11,18 @@ const LINKS = [
 
 export default function Navbar({ currentPage = 'home' }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
   const menuButtonRef = useRef(null)
+
+  useEffect(() => {
+    function updateScrollState() {
+      setIsScrolled(window.scrollY > 12)
+    }
+
+    updateScrollState()
+    window.addEventListener('scroll', updateScrollState, { passive: true })
+    return () => window.removeEventListener('scroll', updateScrollState)
+  }, [])
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -30,7 +41,7 @@ export default function Navbar({ currentPage = 'home' }) {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <header className="nav">
+      <header className={isScrolled ? 'nav nav-transparent' : 'nav'}>
         <Link className="logo" to="/#top">John &amp; John</Link>
         <button
           ref={menuButtonRef}

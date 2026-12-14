@@ -53,16 +53,21 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="about" className="section">
-          <h2>About John &amp; John</h2>
-          <p className="sub">
-            We help startups and small businesses get more from GoHighLevel. From
-            organizing leads and setting up pipelines to automating follow-ups, we build
-            practical systems tailored to your workflow, with personal support at every step.
-          </p>
-          <Link className="btn ghost about-link" to="/about">
-            Meet John &amp; John
-          </Link>
+        <section id="about" className="section home-about">
+          <div className="home-about-copy">
+            <p className="eyebrow">ABOUT JOHN &amp; JOHN</p>
+            <h2>Practical systems, built around your business.</h2>
+            <p className="sub">
+              We help startups and small businesses get more from GoHighLevel. From
+              organizing leads and setting up pipelines to automating follow-ups, we build
+              practical systems tailored to your workflow, with personal support at every step.
+            </p>
+            <Link className="btn" to="/about">Meet John &amp; John <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div className="photo-placeholder about-photo-placeholder" role="img" aria-label="Image placeholder for the John and John team">
+            <span className="placeholder-label">TEAM PHOTO PLACEHOLDER</span>
+            <span className="placeholder-mark" aria-hidden="true"><i /><i /><i /><i /></span>
+          </div>
         </section>
 
         <section id="projects" className="section">
@@ -94,26 +99,38 @@ export default function Home() {
           <Link className="btn ghost about-link" to="/projects">Explore projects</Link>
         </section>
 
-        <section id="services" className="section">
-          <h2>GoHighLevel systems for your next stage</h2>
-          <ul className="services">
-            {SERVICES.map(([title, text]) => (
-              <li key={title}>
+        <section id="services" className="section home-services">
+          <div className="home-services-intro">
+            <p className="eyebrow">HOW WE CAN HELP</p>
+            <h2>GoHighLevel systems for your next stage</h2>
+            <p className="sub">Practical support across setup, lead organization, capture, and follow-up.</p>
+            <Link className="btn ghost about-link" to="/services">Explore our services</Link>
+          </div>
+          <ol className="home-service-grid">
+            {SERVICES.map(([title, text], index) => (
+              <li className="home-service-card" key={title}>
+                <span className="home-service-number">0{index + 1}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </li>
             ))}
-          </ul>
-          <Link className="btn ghost about-link" to="/services">Explore our services</Link>
+          </ol>
         </section>
 
-        <section id="ghl-system" className="section">
-          <h2>Connect the steps from new lead to next action</h2>
-          <p className="sub">
-            GoHighLevel can bring lead forms, contact records, pipeline stages, calendars,
-            and follow-up workflows together. We help configure those pieces to match how
-            your business works today and where you want it to go.
-          </p>
+        <section id="ghl-system" className="section process-section">
+          <div className="photo-placeholder process-photo-placeholder" role="img" aria-label="Image placeholder for the GoHighLevel setup process">
+            <span className="placeholder-label">PROCESS IMAGE PLACEHOLDER</span>
+            <span className="process-placeholder-flow" aria-hidden="true"><i>Lead</i><b>→</b><i>CRM</i><b>→</b><i>Follow-up</i></span>
+          </div>
+          <div className="process-copy">
+            <p className="eyebrow">OUR PROCESS</p>
+            <h2>Connect the steps from new lead to next action.</h2>
+            <ol className="process-steps">
+              <li><span>01</span><div><h3>Organize</h3><p>Set up contacts and pipeline stages so you can see where each lead stands.</p></div></li>
+              <li><span>02</span><div><h3>Connect</h3><p>Bring lead forms, calendars, and workflows together in GoHighLevel.</p></div></li>
+              <li><span>03</span><div><h3>Follow through</h3><p>Create a clear next step with timely reminders and follow-up.</p></div></li>
+            </ol>
+          </div>
         </section>
 
         <section id="plans" className="section">
