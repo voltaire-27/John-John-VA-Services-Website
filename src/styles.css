@@ -3,6 +3,9 @@
   color-scheme: dark;
   --bg: #080b12;
   --section-alt: #0e1a33;
+  --section-ice: #dce6f1;
+  --section-ink: #0b1321;
+  --section-muted: #354255;
   --fg: #f4f6fb;
   --mute: #a4adbc;
   --line: #283246;
@@ -187,14 +190,15 @@ h1, h2, h3, .logo, .price, .plan-name { font-family: var(--display); letter-spac
   padding: clamp(20px, 2.8vw, 30px);
   border-radius: var(--radius-md);
   background: var(--surface);
+  color: var(--fg);
 }
 .home-service-card:nth-child(2), .home-service-card:nth-child(3) { background: var(--blue-soft); }
 .home-service-number { color: var(--orange); font-size: .78rem; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
 .home-service-card h3 { margin-block-start: 26px; font-size: clamp(1.12rem, 1.8vw, 1.35rem); font-weight: 500; line-height: 1.2; }
 .home-service-card p { margin-block-start: 10px; color: var(--mute); font-size: .9rem; line-height: 1.6; }
 
-.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr)); gap: var(--space-md); margin-top: var(--space-2xl); }
-.plan { display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: var(--space-xl); border: 0; border-radius: 20px;
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr)); gap: var(--space-md); margin-top: var(--space-2xl);  }
+.plan { display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding: var(--space-xl); border: 0; border-radius: 20px; 
   background: color-mix(in srgb, var(--blue) 9%, var(--bg)); color: var(--fg); transition: background .25s, color .25s; }
 .plan:hover { background: color-mix(in srgb, var(--blue) 18%, var(--bg)); }
 .plan-name { font-size: 1.5rem; font-weight: 700; }
@@ -319,6 +323,7 @@ body { min-width: 320px; }
 .value-grid article, .project-card, .service-card, .founder-card {
   border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
   background: var(--surface);
+  color: var(--fg);
   box-shadow: 0 12px 36px rgba(0, 0, 0, .12);
   transition: transform .24s ease, border-color .24s ease, background .24s ease, box-shadow .24s ease;
 }
@@ -517,6 +522,7 @@ footer a:not(.logo):hover { text-decoration: underline; text-decoration-color: v
    border-inline-start: 3px solid var(--blue); 
   border-radius: var(--radius-md);
   background: var(--surface);
+  color: var(--fg);
 }
 .journey-label {
   color: var(--orange);
@@ -575,6 +581,7 @@ footer a:not(.logo):hover { text-decoration: underline; text-decoration-color: v
   padding: clamp(18px, 4vw, 40px);
   border-radius: var(--radius-sm);
   background: var(--bg);
+  color: var(--fg);
 }
 .workflow-caption {
   color: var(--mute);
@@ -694,7 +701,7 @@ footer.site-footer {
   display: block;
   width: 100%;
   max-width: none;
-  margin: clamp(24px, 5vw, 56px) 0 0;
+ 
   padding: clamp(30px, 5vw, 64px) clamp(24px, 5vw, 64px) 20px;
   border: 0;
   border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
@@ -740,49 +747,54 @@ footer.site-footer {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-/* Subtle full-bleed rhythm between page sections. */
-main > section:nth-of-type(even):not(.about-cta) {
+/* Keep non-home pages on their existing midnight and navy rhythm. */
+main > section:not(.about-cta) {
   position: relative;
   isolation: isolate;
+}
+main > section:not(.about-cta)::before {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-start: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: var(--bg);
+  content: '';
+  pointer-events: none;
 }
 main > section:nth-of-type(even):not(.about-cta)::before {
-  position: absolute;
-  z-index: -1;
-  inset-block: 0;
-  inset-inline-start: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background: var(--section-alt);
-  content: '';
-  pointer-events: none;
-}
-main.home-main > section:last-of-type::before {
-  background: var(--bg);
-}
-main.home-main > section:not(.about-cta) {
-  position: relative;
-  isolation: isolate;
-}
-main.home-main {
-  position: relative;
-  isolation: isolate;
-}
-main.home-main > section:not(.about-cta)::before {
-  position: absolute;
-  z-index: -1;
-  inset-block: 0;
-  inset-inline-start: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background-color: var(--bg);
-  content: '';
-  pointer-events: none;
-}
-main.home-main > section:nth-of-type(even):not(.about-cta)::before {
   background-color: var(--section-alt);
 }
-main.home-main > section:last-of-type:not(.about-cta)::before {
+/* Homepage only: repeat midnight, navy, and cool ice gray. */
+main.home-main > section:nth-of-type(3n + 1):not(.about-cta)::before {
   background-color: var(--bg);
+}
+main.home-main > section:nth-of-type(3n + 2):not(.about-cta)::before {
+  background-color: var(--section-alt);
+}
+main.home-main > section:nth-of-type(3n):not(.about-cta)::before {
+  background-color: var(--section-ice);
+}
+main.home-main > #mailing-list::before {
+  background-color: var(--bg);
+}
+main.home-main > section:nth-of-type(3n):not(.about-cta) {
+  color: var(--section-ink);
+}
+main.home-main > section:nth-of-type(3n):not(.about-cta) .sub,
+main.home-main > section:nth-of-type(3n):not(.about-cta) .lead,
+main.home-main > section:nth-of-type(3n):not(.about-cta) .about-story-copy {
+  color: var(--section-muted);
+}
+main.home-main > section:nth-of-type(3n):not(.about-cta) .btn.ghost {
+  color: var(--section-ink);
+}
+main.home-main > section:nth-of-type(3n):not(.about-cta) .btn.ghost:hover {
+  color: var(--fg);
+}
+main.home-main > section:nth-of-type(3n) .package-booking p {
+  color: var(--section-muted);
 }
 
 /* Keep the custom honeycomb artwork on the hero only, centered behind its headline. */
@@ -790,7 +802,7 @@ main.home-main > #top {
   position: relative;
   isolation: isolate;
 }
-main.home-main > #top::before {
+main.home-main > #top::after {
   position: absolute;
   z-index: -1;
   inset-block: 0;
