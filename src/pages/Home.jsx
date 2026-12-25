@@ -48,7 +48,7 @@ export default function Home() {
             and organize leads, automate follow-up, and build systems ready to grow.
           </p>
           <div className="actions">
-            {/* <a className="btn" href="#plans">See monthly plans</a>  */}
+            <a className="btn" href="#plans">Book Consultation</a>
             <a className="btn ghost" href="#services">Explore GHL services</a>
           </div>
         </section>
@@ -147,11 +147,9 @@ export default function Home() {
                 <ul>
                   {item.features.map((feature) => <li key={feature}>{feature}</li>)}
                 </ul>
+                <ConsultationBookingButton packageName={item.name} />
               </article>
             ))}
-          </div>
-          <div className="package-booking-action">
-            <ConsultationBookingButton />
           </div>
         </section>
 

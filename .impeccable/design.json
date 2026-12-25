@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T14:25:19+08:00",
+  "title": "Design System: John & John VA Services",
+  "extensions": {
+    "colorMeta": {
+      "midnight": {
+        "role": "neutral",
+        "displayName": "Midnight",
+        "canonical": "#080b12",
+        "tonalRamp": ["#05070c", "#07090f", "#080b12", "#0b101a", "#101827", "#18243a", "#354255", "#dce6f1"]
+      },
+      "section-navy": {
+        "role": "neutral",
+        "displayName": "Section Navy",
+        "canonical": "#0e1a33",
+        "tonalRamp": ["#07101f", "#091427", "#0e1a33", "#11213f", "#18305a", "#214981", "#1769e8", "#dce6f1"]
+      },
+      "ice": {
+        "role": "neutral",
+        "displayName": "Cool Ice",
+        "canonical": "#dce6f1",
+        "tonalRamp": ["#354255", "#4b5a70", "#66758a", "#8997aa", "#abb8c7", "#c4cfda", "#dce6f1", "#f4f6fb"]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Foreground",
+        "canonical": "#f4f6fb",
+        "tonalRamp": ["#080b12", "#283246", "#354255", "#66758a", "#8997aa", "#c4cfda", "#e5e9f1", "#f4f6fb"]
+      },
+      "action-blue": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "#1769e8",
+        "tonalRamp": ["#07172f", "#0a2451", "#0d357e", "#124fb2", "#1769e8", "#4b8bf0", "#91b6f6", "#dce8fd"]
+      },
+      "action-orange": {
+        "role": "secondary",
+        "displayName": "Action Orange",
+        "canonical": "#ff784f",
+        "tonalRamp": ["#4d1a0d", "#74230f", "#a43a1f", "#d45a36", "#ff784f", "#ff9878", "#ffc0ab", "#ffe8df"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero and major opening statements."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section and card titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "General reading copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons and compact interface labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "soft-lift",
+        "value": "0 12px 36px rgba(0, 0, 0, 0.12)",
+        "purpose": "Raised cards."
+      },
+      {
+        "name": "ambient-lift",
+        "value": "0 20px 60px rgba(0, 0, 0, 0.24)",
+        "purpose": "Hovered cards and mobile navigation."
+      },
+      {
+        "name": "control-lift",
+        "value": "0 8px 22px rgba(23, 105, 232, 0.18)",
+        "purpose": "Primary buttons."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Standard control and surface transitions."
+      },
+      {
+        "name": "control-duration",
+        "value": "200ms",
+        "purpose": "Buttons, links, and compact states."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "320px"
+      },
+      {
+        "name": "tablet",
+        "value": "768px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action control.",
+      "html": "<button class=\"ds-btn-primary\">Get started</button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 24px; border:1.5px solid #1769e8; border-radius:999px; background:#1769e8; color:#f4f6fb; box-shadow:0 8px 22px rgba(23,105,232,.18); font:500 .95rem 'DM Sans',system-ui,sans-serif; cursor:pointer; transition:transform .2s,background .2s,color .2s,border-color .2s,box-shadow .2s; } .ds-btn-primary:hover { transform:translateY(-2px); border-color:#ff784f; background:#ff784f; color:#080b12; box-shadow:0 12px 28px rgba(255,120,79,.18); } .ds-btn-primary:focus-visible { outline:2px solid #ff784f; outline-offset:3px; } .ds-btn-primary:active { transform:translateY(0); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action control.",
+      "html": "<button class=\"ds-btn-ghost\">Explore services</button>",
+      "css": ".ds-btn-ghost { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 24px; border:1.5px solid #1769e8; border-radius:999px; background:transparent; color:#f4f6fb; box-shadow:none; font:500 .95rem 'DM Sans',system-ui,sans-serif; cursor:pointer; transition:background .2s,color .2s,border-color .2s; } .ds-btn-ghost:hover { border-color:#1769e8; background:#1769e8; color:#f4f6fb; } .ds-btn-ghost:focus-visible { outline:2px solid #ff784f; outline-offset:3px; } .ds-btn-ghost:active { background:#0e1a33; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Reusable raised service or value card.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-card-number\">01</span><h3 class=\"ds-card-title\">Know where leads stand</h3><p class=\"ds-card-copy\">Organize contacts and opportunities into clear pipeline stages.</p></article>",
+      "css": ".ds-card { max-width:360px; padding:32px; border:1px solid #283246; border-radius:18px; background:#0b0e16; color:#f4f6fb; box-shadow:0 12px 36px rgba(0,0,0,.12); } .ds-card-number { color:#ff784f; font-size:.85rem; } .ds-card-title { margin-top:32px; font:500 1.4rem/1.2 'Bricolage Grotesque',system-ui,sans-serif; } .ds-card-copy { margin-top:8px; color:#a4adbc; font:400 .95rem/1.6 'DM Sans',system-ui,sans-serif; } .ds-card:hover { border-color:#1769e8; background:#10141d; } .ds-card:focus-visible { outline:2px solid #ff784f; outline-offset:3px; }"
+    },
+    {
+      "name": "Plan Card",
+      "kind": "card",
+      "refersTo": "plan-card",
+      "description": "Monthly support option.",
+      "html": "<article class=\"ds-plan\"><h3 class=\"ds-plan-name\">Growth</h3><p class=\"ds-plan-copy\">For businesses ready to grow their lead system.</p><strong class=\"ds-plan-price\">$400<small>/month</small></strong><ul class=\"ds-plan-list\"><li>Up to 25 hours per month</li><li>Lead follow-up workflows</li></ul></article>",
+      "css": ".ds-plan { max-width:360px; padding:36px; border-radius:20px; background:linear-gradient(155deg,#15253f,#0b0e16 72%); color:#f4f6fb; box-shadow:0 14px 38px rgba(0,0,0,.16); } .ds-plan-name { font:700 1.5rem/1.2 'Bricolage Grotesque',system-ui,sans-serif; } .ds-plan-copy { margin-top:4px; color:#a4adbc; font:.95rem/1.6 'DM Sans',system-ui,sans-serif; } .ds-plan-price { display:block; margin:28px 0 20px; font:700 3rem/1 'Bricolage Grotesque',system-ui,sans-serif; } .ds-plan-price small { margin-left:4px; font:400 1rem/1 'DM Sans',system-ui,sans-serif; } .ds-plan-list { display:grid; gap:12px; padding:0; list-style:none; } .ds-plan-list li { padding-left:24px; color:#e9edf5; } .ds-plan-list li::before { margin-left:-24px; margin-right:8px; color:#ff784f; content:'✓'; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Single-line text field.",
+      "html": "<label class=\"ds-field\">Email<input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\"></label>",
+      "css": ".ds-field { display:grid; gap:8px; color:#f4f6fb; font:500 .9rem/1.6 'DM Sans',system-ui,sans-serif; } .ds-input { width:100%; min-height:44px; padding:10px 16px; border:1.5px solid #283246; border-radius:12px; background:#080b12; color:#f4f6fb; font:400 1rem/1.6 'DM Sans',system-ui,sans-serif; } .ds-input:focus { border-color:#1769e8; outline:none; } .ds-input:focus-visible { outline:2px solid #ff784f; outline-offset:3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Compact top navigation.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\">John &amp; John</a><nav class=\"ds-nav-links\" aria-label=\"Example navigation\"><a href=\"#\">About</a><a href=\"#\">Services</a><a class=\"ds-nav-action\" href=\"#\">Get started</a></nav></header>",
+      "css": ".ds-nav { display:flex; max-width:1200px; min-height:68px; align-items:center; justify-content:space-between; padding:12px 24px; background:rgba(8,11,18,.92); box-shadow:0 10px 30px rgba(0,0,0,.12); backdrop-filter:blur(8px); } .ds-logo { color:#f4f6fb; font:700 1.15rem 'Bricolage Grotesque',system-ui,sans-serif; text-decoration:none; } .ds-nav-links { display:flex; align-items:center; gap:20px; } .ds-nav-links a { min-height:44px; display:inline-flex; align-items:center; color:#f4f6fb; font:500 .95rem 'DM Sans',system-ui,sans-serif; text-decoration:none; } .ds-nav-links a:hover { color:#ff784f; } .ds-nav-links a:focus-visible { outline:2px solid #ff784f; outline-offset:3px; } .ds-nav-links .ds-nav-action { padding:9px 18px; border:1.5px solid #1769e8; border-radius:999px; background:#1769e8; }"
+    },
+    {
+      "name": "Workflow Preview",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Three-stage process diagram.",
+      "html": "<figure class=\"ds-workflow\"><figcaption>Lead capture system</figcaption><div class=\"ds-workflow-track\"><span>Lead form</span><b aria-hidden=\"true\">→</b><span>CRM</span><b aria-hidden=\"true\">→</b><span>First reply</span></div></figure>",
+      "css": ".ds-workflow { display:flex; min-height:190px; flex-direction:column; justify-content:center; gap:40px; padding:40px; border-radius:12px; background:#080b12; color:#f4f6fb; } .ds-workflow figcaption { color:#a4adbc; font:.72rem/1.6 'DM Sans',system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; } .ds-workflow-track { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:center; gap:8px; } .ds-workflow-track span { display:grid; min-height:56px; place-items:center; padding:8px; border:1px solid #283246; border-radius:8px; background:#0b0e16; font:.82rem/1.35 'DM Sans',system-ui,sans-serif; text-align:center; } .ds-workflow-track b { color:#a4adbc; }"
+    },
+    {
+      "name": "Lead Journey",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Numbered process summary panel.",
+      "html": "<aside class=\"ds-journey\"><span class=\"ds-journey-label\">Built for your next stage</span><h2 class=\"ds-journey-title\">Connect the parts of your lead system.</h2><ol class=\"ds-journey-list\"><li><strong>Organize</strong><span>CRM and pipeline setup</span></li><li><strong>Connect</strong><span>Workflows and follow-up</span></li></ol></aside>",
+      "css": ".ds-journey { min-width:0; padding:40px; border-inline-start:3px solid #1769e8; border-radius:18px; background:#0b0e16; color:#f4f6fb; } .ds-journey-label { color:#ff784f; font:500 .74rem/1.6 'DM Sans',system-ui,sans-serif; letter-spacing:.1em; text-transform:uppercase; } .ds-journey-title { max-width:17ch; margin-top:18px; font:700 2.25rem/1.08 'Bricolage Grotesque',system-ui,sans-serif; letter-spacing:-.03em; } .ds-journey-list { display:grid; margin-top:24px; padding:0; counter-reset:journey; list-style:none; } .ds-journey-list li { display:grid; grid-template-columns:.7fr 1.3fr; gap:14px; padding-block:14px; border-top:1px solid #283246; counter-increment:journey; } .ds-journey-list strong { color:#f4f6fb; font-size:.88rem; } .ds-journey-list strong::before { margin-right:8px; color:#ff784f; content:'0' counter(journey); font-size:.72rem; } .ds-journey-list span { color:#a4adbc; font:.88rem/1.5 'DM Sans',system-ui,sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Practical Control Room",
+    "overview": "The interface is a restrained midnight-and-navy operations environment: clear, confident, and engineered for the next business step. Honeycomb and hexagonal process cues add a recognizable brand motif, but the product is never allowed to become decorative or busy.\n\nThe visual language favors direct hierarchy, generous section spacing, and clear pathways between capture, organization, and follow-through. Avoid playful startup decoration or ornamental clutter; every accent should identify action, progress, or emphasis.",
+    "keyCharacteristics": [
+      "Midnight foundations with navy and cool ice-gray section rhythm",
+      "Bricolage Grotesque headlines paired with practical DM Sans text",
+      "Honeycomb and process motifs used sparingly",
+      "Restrained rounded surfaces and readable shadow lift"
+    ],
+    "rules": [
+      {
+        "name": "The Two-Accent Rule",
+        "body": "Blue identifies core actions and structural emphasis; orange identifies attention, state, and warm emphasis. Do not expand the palette with additional saturated accents.",
+        "section": "colors"
+      },
+      {
+        "name": "The Process-First Grid Rule",
+        "body": "Layout is organized around clear stages and next actions, not dense presentation cards. Preserve the two-column service/process rhythm before introducing larger numbers of cards.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Use Midnight (#080b12) and Section Navy (#0e1a33) as the dominant dark surfaces.",
+      "Use the 1200px content width and viewport-responsive section padding.",
+      "Keep interactive targets at least 44px high.",
+      "Use orange for focus, current state, numbering, and hover emphasis.",
+      "Respect `prefers-reduced-motion: reduce` by removing transitions and scroll animation."
+    ],
+    "donts": [
+      "Add a third saturated accent or replace the established blue/orange action pairing.",
+      "Turn the honeycomb motif into a dense full-page texture.",
+      "Use ornamental gradients in place of clear hierarchy.",
+      "Reduce the 320px minimum supported layout or remove keyboard-visible focus states.",
+      "Fabricate testimonials or published project claims; project showcases are explicitly examples."
+    ]
+  }
+}

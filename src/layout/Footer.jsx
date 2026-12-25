@@ -25,19 +25,19 @@ export default function Footer() {
           <ul>
             <li><Link to="/services">GoHighLevel setup</Link></li>
             <li><Link to="/services">CRM and lead pipelines</Link></li>
-            <li><Link to="/services">Lead capture and funnels</Link></li>
+            <li><Link to="/services">Lead capture & funnels</Link></li>
             <li><Link to="/services">Automated follow-up</Link></li>
           </ul>
         </div>
         <div className="footer-column footer-contact">
           <h2>Contact us</h2>
-          <a href={`mailto:${CONTACT_EMAIL}`}><span aria-hidden="true">✉</span>{CONTACT_EMAIL}</a>
-          <Link to="/#plans"><span aria-hidden="true">↗</span>Book a consultation</Link>
+          <a className="footer-email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <a className="btn" href="#plans">Book Consultation</a>
         </div>
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} John &amp; John VA Services. All rights reserved.</span>
-        <Link to="/.hero">Back to top ↑</Link>
+        <a href="#">Back to top ↑</a>
       </div>
     </footer>
   )

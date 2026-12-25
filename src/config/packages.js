@@ -36,11 +36,16 @@ function getCalendlyUrl(packageUrl) {
   }
 }
 
-export function getConsultationBookingUrl() {
+export function getConsultationBookingUrl(packageName) {
   const url = getCalendlyUrl(DEFAULT_CALENDLY_URL)
   if (!url) return null
 
   url.searchParams.set('utm_source', 'website')
+  if (packageName) {
+    url.searchParams.set('utm_content', packageName)
+  } else {
+    url.searchParams.delete('utm_content')
+  }
   return url.toString()
 }
 

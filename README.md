@@ -16,9 +16,9 @@ The single consultation URL is configured in `.env`. To override it locally, cop
 VITE_CALENDLY_DEFAULT_URL=https://calendly.com/johnandjohnvaservices/30min
 ```
 
-The package cards are informational; there is one `Book Consultation` button and no package selection. If no valid HTTPS URL is configured, the page offers an email fallback instead of linking to a broken page. Restart the Vite server after changing environment variables. `VITE_` values are public and must contain URLs only, never secrets.
+Each package card has its own consultation button. If no valid HTTPS URL is configured, the page offers an email fallback instead of linking to a broken page. Restart the Vite server after changing environment variables. `VITE_` values are public and must contain URLs only, never secrets.
 
-The website adds Calendly's `utm_source=website` tracking parameter. Since clients do not select a package, the website does not pass package information to Calendly. Configure Calendly to collect the client's name, email, phone, business name, website, and business goals as appropriate. The website does not collect or store those details itself and does not display a booking confirmation.
+The website adds Calendly's `utm_source=website` tracking parameter. Package-card links also pass the selected package as `utm_content` (`Starter`, `Growth`, or `Dedicated`); general consultation links omit `utm_content`. Calendly can use this as tracking metadata, but it does not automatically populate an invitee question. To collect package choice as an explicit booking-form answer, add a package-interest question to the Calendly event and configure supported answer-prefill parameters only after confirming the question's parameter index. Configure Calendly to collect the client's name, email, phone, business name, website, and business goals as appropriate. The website does not collect or store those details itself and does not display a booking confirmation.
 
 Package prices and features, the booking URL, and the public fallback contact email are maintained in `src/config/packages.js`.
 

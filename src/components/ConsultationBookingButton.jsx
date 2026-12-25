@@ -1,7 +1,7 @@
 import { getConsultationBookingUrl, getConsultationContactUrl } from '../config/packages.js'
 
-export default function ConsultationBookingButton() {
-  const bookingUrl = getConsultationBookingUrl()
+export default function ConsultationBookingButton({ packageName }) {
+  const bookingUrl = getConsultationBookingUrl(packageName)
   if (!bookingUrl) {
     return (
       <div className="package-booking">
@@ -15,13 +15,13 @@ export default function ConsultationBookingButton() {
 
   return (
     <a
-      className="btn package-booking-link"
+      className={packageName ? 'btn package-booking-link plan-cta' : 'btn package-booking-link'}
       href={bookingUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Book Consultation"
+      aria-label={packageName ? `Book a consultation for the ${packageName} plan` : 'Book Consultation'}
     >
-      Book Consultation
+      {packageName ? `Book ${packageName} consultation` : 'Book Consultation'}
     </a>
   )
 }
