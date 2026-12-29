@@ -2,18 +2,17 @@
 
 ---
 name: "John & John VA Services"
-description: "A precise midnight-and-navy system for practical GoHighLevel services"
+description: "A clear, client-focused system for practical GoHighLevel services"
 colors:
-  midnight: "#080b12"
-  section-navy: "#0e1a33"
-  ice: "#dce6f1"
-  ice-ink: "#0b1321"
-  ice-muted: "#354255"
+  primary: "#2E5C8A"
+  secondary: "#8FA3B8"
+  accent: "#0F766E"
+  midnight: "#101923"
+  section-ink: "#142337"
+  section-muted: "#24384B"
   foreground: "#f4f6fb"
-  muted: "#a4adbc"
-  line: "#283246"
-  action-blue: "#1769e8"
-  action-orange: "#ff784f"
+  muted: "#D0DBE5"
+  line: "#40566D"
 typography:
   display:
     fontFamily: "Bricolage Grotesque, system-ui, sans-serif"
@@ -51,17 +50,17 @@ spacing:
   section: "clamp(56px, 9vw, 112px)"
 components:
   button-primary:
-    backgroundColor: "{colors.action-blue}"
+    backgroundColor: "{colors.accent}"
     textColor: "{colors.foreground}"
     rounded: "{rounded.pill}"
     padding: "10px 24px"
   button-primary-hover:
-    backgroundColor: "{colors.action-orange}"
-    textColor: "{colors.midnight}"
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.foreground}"
     rounded: "{rounded.pill}"
   button-primary-active:
-    backgroundColor: "{colors.action-orange}"
-    textColor: "{colors.midnight}"
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.foreground}"
     rounded: "{rounded.pill}"
   button-ghost:
     backgroundColor: "transparent"
@@ -69,11 +68,11 @@ components:
     rounded: "{rounded.pill}"
     padding: "10px 24px"
   card:
-    backgroundColor: "color-mix(in srgb, {colors.foreground} 3%, {colors.midnight})"
+    backgroundColor: "color-mix(in srgb, {colors.secondary} 16%, {colors.midnight})"
     textColor: "{colors.foreground}"
     rounded: "{rounded.md}"
   plan-card:
-    backgroundColor: "linear-gradient(155deg, color-mix(in srgb, {colors.action-blue} 13%, {colors.midnight}), color-mix(in srgb, {colors.foreground} 3%, {colors.midnight}) 72%)"
+    backgroundColor: "linear-gradient(155deg, color-mix(in srgb, {colors.primary} 13%, {colors.midnight}), color-mix(in srgb, {colors.secondary} 16%, {colors.midnight}) 72%)"
     textColor: "{colors.foreground}"
     rounded: "20px"
   input:
@@ -86,38 +85,34 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Practical Control Room"**
+**Creative North Star: "A Clear Path to Growth"**
 
-The interface is a restrained midnight-and-navy operations environment: clear, confident, and engineered for the next business step. Honeycomb and hexagonal process cues add a recognizable brand motif, but the product is never allowed to become decorative or busy.
+The Home page and inner pages share the same dark-navy and primary-blue section rhythm, navigation, and footer. Secondary surfaces support the content, while teal calls to action guide visitors toward the next business step.
 
 The visual language favors direct hierarchy, generous section spacing, and clear pathways between capture, organization, and follow-through. Avoid playful startup decoration or ornamental clutter; every accent should identify action, progress, or emphasis.
 
 **Key Characteristics:**
-- Midnight foundations with navy and cool ice-gray section rhythm
+- Primary blue brand sections with slate-blue supporting surfaces
 - Bricolage Grotesque headlines paired with practical DM Sans text
-- Honeycomb and process motifs used sparingly
+- Process cues used sparingly
 - Restrained rounded surfaces and readable shadow lift
 
 ## Colors
 
-The palette moves between deep operational backgrounds, cool light surfaces, and two compact action accents.
+The requested 60/30/10 palette establishes the visual hierarchy: primary blue (#2E5C8A) anchors hero and alternating brand sections; secondary slate blue (#8FA3B8) informs supporting surfaces and labels; teal (#0F766E) marks calls to action and interaction states. Dark and light neutrals support readable text on both the blue brand sections and slate-blue surfaces.
 
-### Primary
-- **Action Blue** (#1769e8): Primary controls, blue-tinted surfaces, and the strongest interactive cue.
-- **Action Orange** (#ff784f): Hover emphasis, eyebrows, numbering, current navigation, and small warm accents.
+### Palette Roles
+- **Primary — #2E5C8A:** Brand sections, hero backgrounds, headings and primary structure.
+- **Secondary — #8FA3B8:** Supporting surfaces, cards, labels, and muted text on dark surfaces.
+- **Accent — #0F766E:** Buttons, active/focus states, links, and small highlights.
+- **Midnight — #101923:** Main page canvas and dark elevated surfaces.
+- **Section Ink — #142337:** Readable foreground on secondary slate-blue sections.
+- **Section Muted — #24384B:** Supporting text on secondary slate-blue sections.
+- **Foreground — #F4F6FB:** High-contrast text on dark and primary-blue surfaces.
+- **Muted — #D0DBE5:** Supporting copy on dark and primary-blue surfaces.
+- **Line — #40566D:** Borders and separators.
 
-### Neutral
-- **Midnight** (#080b12): The default page and hero background.
-- **Section Navy** (#0e1a33): Alternating darker sections and navy surfaces.
-- **Ice** (#dce6f1): High-contrast cool section background.
-- **Ice Ink** (#0b1321): Text on Ice sections.
-- **Ice Muted** (#354255): Supporting text on Ice sections.
-- **Foreground** (#f4f6fb): Default text and primary controls.
-- **Muted** (#a4adbc): Supporting copy and secondary text.
-- **Line** (#283246): Borders and structural separators.
-
-### Named Rules
-**The Two-Accent Rule.** Blue identifies core actions and structural emphasis; orange identifies attention, state, and warm emphasis. Do not expand the palette with additional saturated accents.
+Teal is used as a control fill with light text rather than small text on dark or slate-blue backgrounds. Secondary-blue surfaces use dark ink to preserve text contrast.
 
 ## Typography
 
@@ -138,7 +133,7 @@ Bricolage Grotesque gives headlines a sturdy, modern character with tight tracki
 
 The system uses a centered content container (1200px maximum) and responsive viewport padding (20px to 64px). Section spacing is generous and fluid (56px to 112px).
 
-Primary sections alternate Midnight, Navy, and Ice backgrounds. On desktop, opening and process compositions commonly use two columns; cards use auto-fit grids with 240px minimum card widths and container queries at 44rem and 56rem for 2-column and 3-column layouts.
+The Home page and inner pages share alternating dark-canvas and primary-blue sections, dark navigation and footer surfaces, and secondary slate-blue support surfaces. On Home, the Mailing List shares the FAQ's dark-canvas background. The Home page has no honeycomb overlay. On desktop, opening and process compositions commonly use two columns; cards use auto-fit grids with 240px minimum card widths and container queries at 44rem and 56rem for 2-column and 3-column layouts.
 
 Mobile navigation becomes a full-width menu at widths below 768px. The base content minimum is 320px.
 
@@ -147,51 +142,50 @@ Mobile navigation becomes a full-width menu at widths below 768px. The base cont
 
 ## Elevation & Depth
 
-The design is primarily flat and uses tonal surfaces to create depth. Shadows are restrained, structural, and reserved for cards, navigation, lifted controls, or fixed feedback.
+The design is primarily flat and uses tonal surfaces to create depth. Shadows are restrained, structural, and reserved for cards, lifted controls, the expanded mobile menu, or fixed feedback.
 
 **Shadow Vocabulary**
 - **Soft Lift:** `0 12px 36px rgba(0, 0, 0, .12)` for raised cards.
-- **Ambient Lift:** `0 20px 60px rgba(0, 0, 0, .24)` for hovered cards and mobile navigation.
-- **Control Lift:** `0 8px 22px rgba(23, 105, 232, .18)` for primary buttons.
+- **Ambient Lift:** `0 20px 60px rgba(0, 0, 0, .24)` for hovered cards and the expanded mobile menu.
+- **Control Lift:** `0 8px 22px` with a translucent accent tint for primary buttons.
 
 ## Shapes
 
 Controls use fully rounded pills (999px), while cards and major panels use 18px or 24px corners. Compact workflow nodes use 8px corners and 12px radius is used for inputs, menus, and smaller surfaces.
 
-Borders are thin (1px to 1.5px), often using line or color-mix variants, and roundness communicates containment rather than illustration. Honeycomb and hexagonal motifs remain secondary background or process graphics.
+Borders are thin (1px to 1.5px), often using line or color-mix variants, and roundness communicates containment rather than illustration.
 
 ## Components
 
-**Buttons.** Primary buttons are blue, pill-shaped controls with a 44px minimum height and a short shadow. Hover and active states move to orange and lift 2px; ghost buttons remain transparent until hover.
+**Buttons.** Primary calls to action are teal, pill-shaped controls with a 44px minimum height and a short shadow. Hover keeps the accent fill and lifts 2px; ghost buttons remain transparent until hover.
 
-**Navigation.** The top navigation is a compact maximum-width bar with the brand on the left and direct route links plus a primary action on the right. Mobile navigation expands below the header with 44px touch targets.
+**Navigation.** The top navigation is a flat, shadow-free compact maximum-width bar with the brand on the left and direct route links plus a primary action on the right. Desktop links reveal an accent underline from the center on hover and keyboard focus; the current route keeps its underline. Mobile navigation expands below the header with 44px touch targets and a restrained shadow.
 
 **Cards.** Shared cards use a subtly raised tone surface, thin line borders, 18px radius, and restrained shadow. Hover states add border color, raise the surface, and deepen the shadow.
 
-**Plan Cards.** Pricing cards use a blue-to-midnight gradient, 20px radius, 24px to 36px padding, and a blue-toned shadow. Feature lists use orange check marks.
+**Plan Cards.** Pricing cards use a primary-blue-to-midnight gradient, 20px radius, 24px to 36px padding, and a restrained shadow. Feature lists use teal check marks.
 
-**Inputs.** Inputs use Midnight backgrounds, DM Sans, 44px minimum height, 12px radius, and 1.5px line borders. Focus moves the border to Action Blue.
+**Inputs.** Inputs use Midnight backgrounds, DM Sans, 44px minimum height, 12px radius, and 1.5px line borders. Focus moves the border to Primary.
 
-**FAQ.** FAQ rows use 68px minimum summaries, 12px radius, plus/minus affordances, and an orange disclosure symbol.
+**FAQ.** FAQ rows use 68px minimum summaries, 12px radius, plus/minus affordances, and an accent disclosure symbol.
 
 **Workflow Preview.** Workflow diagrams use a 16:9 dark canvas, three compact nodes, and single-line process arrows in Muted.
 
-**Lead Journey.** Journey panels use the surface color, a 3px blue left border, 18px radius, and numbered orange stages separated by thin borders.
+**Lead Journey.** Journey panels use the surface color, a 3px accent left border, 18px radius, and numbered secondary-blue stages separated by thin borders.
 
 **Footer.** The footer has a 24px top radius, surface background, restrained top border, and a four-column desktop layout that collapses cleanly on mobile.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use Midnight (#080b12) and Section Navy (#0e1a33) as the dominant dark surfaces.
+- **Do** use Primary (#2E5C8A), Secondary (#8FA3B8), and Accent (#0F766E) in their defined roles, with dark/light neutrals for readable text.
 - **Do** use the 1200px content width and viewport-responsive section padding.
 - **Do** keep interactive targets at least 44px high.
-- **Do** use orange for focus, current state, numbering, and hover emphasis.
+- **Do** use Accent for controls and focus; pair it with high-contrast text rather than using it for small text on dark surfaces.
 - **Do** respect `prefers-reduced-motion: reduce` by removing transitions and scroll animation.
 
 ### Don't:
-- **Don't** add a third saturated accent or replace the established blue/orange action pairing.
-- **Don't** turn the honeycomb motif into a dense full-page texture.
+- **Don't** add a fourth saturated color or use the slate-blue secondary as small text on itself.
 - **Don't** use ornamental gradients in place of clear hierarchy.
 - **Don't** reduce the 320px minimum supported layout or remove keyboard-visible focus states.
 - **Don't** fabricate testimonials or published project claims; project showcases are explicitly examples.

@@ -36,7 +36,7 @@ function getCalendlyUrl(packageUrl) {
   }
 }
 
-export function getConsultationBookingUrl(packageName) {
+export function getConsultationBookingUrl(packageName, packagePrice) {
   const url = getCalendlyUrl(DEFAULT_CALENDLY_URL)
   if (!url) return null
 
@@ -45,6 +45,11 @@ export function getConsultationBookingUrl(packageName) {
     url.searchParams.set('utm_content', packageName)
   } else {
     url.searchParams.delete('utm_content')
+  }
+  if (packagePrice != null) {
+    url.searchParams.set('utm_term', String(packagePrice))
+  } else {
+    url.searchParams.delete('utm_term')
   }
   return url.toString()
 }

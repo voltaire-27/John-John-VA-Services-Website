@@ -78,7 +78,7 @@ export default function MailingList() {
               <input id="mailing-website" name="website" tabIndex="-1" autoComplete="off" />
             </label>
             <button className="btn mailing-submit" type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Joining…' : 'Join the mailing list'}
+              {isSubmitting ? 'Subscribing…' : 'Subscribe'}
             </button>
             <p className="mailing-status" role="alert" aria-live="polite">{status?.type === 'error' ? status.message : ''}</p>
           </form>

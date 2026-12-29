@@ -8,10 +8,10 @@ import MailingList from '../components/MailingList.jsx'
 import { PACKAGES } from '../config/packages.js'
 
 const SERVICES = [
-  ['GoHighLevel setup', 'Get your GHL account configured around your business, customers, and goals.'],
-  ['CRM and lead pipelines', 'Keep contacts and opportunities organized with clear stages from enquiry to customer.'],
-  ['Lead capture and funnels', 'Connect forms, landing pages, and calendars to your GHL contacts and pipeline.'],
-  ['Automated follow-up', 'Set up reminders and email or SMS workflows to help every new enquiry get a timely response.'],
+  ['GoHighLevel setup', 'Get your GHL account configured around your business, customers, and goals.', 'setup'],
+  ['CRM and lead pipelines', 'Keep contacts and opportunities organized with clear stages from enquiry to customer.', 'pipeline'],
+  ['Lead capture and funnels', 'Connect forms, landing pages, and calendars to your GHL contacts and pipeline.', 'capture'],
+  ['Automated follow-up', 'Set up reminders and email or SMS workflows to help every new enquiry get a timely response.', 'follow-up'],
 ]
 
 const PROJECT_SLIDES = [
@@ -19,6 +19,43 @@ const PROJECT_SLIDES = [
   { title: 'CRM pipeline setup', steps: ['New lead', 'In progress', 'Next action'] },
   { title: 'Follow-up automation', steps: ['New enquiry', 'Reminder', 'Booked call'] },
 ]
+
+function ServiceIcon({ name }) {
+  if (name === 'pipeline') {
+    return (
+      <svg className="home-service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 6h16M7 12h10M10 18h4" />
+        <circle cx="4" cy="6" r="1.5" />
+        <circle cx="7" cy="12" r="1.5" />
+        <circle cx="10" cy="18" r="1.5" />
+      </svg>
+    )
+  }
+
+  if (name === 'capture') {
+    return (
+      <svg className="home-service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="4" width="14" height="16" rx="2" />
+        <path d="M6.5 8h7M6.5 12h4M14 15l2 2 5-6" />
+      </svg>
+    )
+  }
+
+  if (name === 'follow-up') {
+    return (
+      <svg className="home-service-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="10" cy="12" r="7" />
+        <path d="M10 8v4l3 2" />
+      </svg>
+    )
+  }
+
+  return (
+    <svg className="home-service-icon home-service-cog" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" aria-hidden="true">
+      <path d="M22.205078 2A1.0001 1.0001 0 0 0 21.21875 2.8378906L20.246094 8.7929688A18.5 18.5 0 0 0 16.910156 10.164062L11.996094 6.6542969A1.0001 1.0001 0 0 0 10.708984 6.7597656L6.8183594 10.646484A1.0001 1.0001 0 0 0 6.7070312 11.927734L10.164062 16.873047A18.5 18.5 0 0 0 8.765625 20.232422L2.8359375 21.21875A1.0001 1.0001 0 0 0 2.0019531 22.205078V27.705078A1.0001 1.0001 0 0 0 2.8261719 28.691406L8.7597656 29.742188A18.5 18.5 0 0 0 10.154297 33.101562L6.6542969 37.998047A1.0001 1.0001 0 0 0 6.7597656 39.285156L10.648438 43.175781A1.0001 1.0001 0 0 0 11.927734 43.289062L16.882812 39.820312A18.5 18.5 0 0 0 20.228516 41.201172L21.21875 47.164062A1.0001 1.0001 0 0 0 22.205078 48H27.705078A1.0001 1.0001 0 0 0 28.691406 47.173828L29.751953 41.1875A18.5 18.5 0 0 0 33.082031 39.791016L38.070312 43.291016A1.0001 1.0001 0 0 0 39.351562 43.179688L43.240234 39.287109A1.0001 1.0001 0 0 0 43.34375 37.996094L39.787109 33.058594A18.5 18.5 0 0 0 41.154297 29.748047L47.171875 28.693359A1.0001 1.0001 0 0 0 47.998047 27.707031V22.207031A1.0001 1.0001 0 0 0 47.160156 21.220703L41.152344 20.238281A18.5 18.5 0 0 0 39.78125 16.931641L43.289062 11.933594A1.0001 1.0001 0 0 0 43.177734 10.652344L39.287109 6.7636719A1.0001 1.0001 0 0 0 37.996094 6.6601562L33.072266 10.201172A18.5 18.5 0 0 0 29.738281 8.8125L28.691406 2.828125A1.0001 1.0001 0 0 0 27.705078 2H22.205078ZM23.056641 4H26.865234L27.861328 9.6855469A1.0001 1.0001 0 0 0 28.603516 10.484375A16.5 16.5 0 0 1 32.693359 12.185547A1.0001 1.0001 0 0 0 33.794922 12.142578L38.474609 8.7792969L41.167969 11.472656L37.835938 16.220703A1.0001 1.0001 0 0 0 37.796875 17.310547A16.5 16.5 0 0 1 39.482422 21.380859A1.0001 1.0001 0 0 0 40.291016 22.125L45.998047 23.058594V26.867188L40.279297 27.871094A1.0001 1.0001 0 0 0 39.482422 28.617188A16.5 16.5 0 0 1 37.800781 32.685547A1.0001 1.0001 0 0 0 37.845703 33.785156L41.224609 38.474609L38.53125 41.169922L33.791016 37.84375A1.0001 1.0001 0 0 0 32.697266 37.808594A16.5 16.5 0 0 1 28.617188 39.517578A1.0001 1.0001 0 0 0 27.876953 40.3125L26.867188 46H23.052734L22.111328 40.337891A1.0001 1.0001 0 0 0 21.365234 39.53125A16.5 16.5 0 0 1 17.259766 37.835938A1.0001 1.0001 0 0 0 16.171875 37.875L11.46875 41.169922L8.7734375 38.470703L12.097656 33.824219A1.0001 1.0001 0 0 0 12.138672 32.724609A16.5 16.5 0 0 1 10.427734 28.609375A1.0001 1.0001 0 0 0 9.6328125 27.867188L4.0019531 26.867188V23.052734L9.6289062 22.117188A1.0001 1.0001 0 0 0 10.435547 21.373047A16.5 16.5 0 0 1 12.146484 17.255859A1.0001 1.0001 0 0 0 12.111328 16.164062L8.8261719 11.46875L11.523438 8.7734375L16.185547 12.105469A1.0001 1.0001 0 0 0 17.28125 12.148438A16.5 16.5 0 0 1 21.384766 10.462891A1.0001 1.0001 0 0 0 22.132812 9.6523438L23.056641 4ZM25 17C20.593567 17 17 20.593567 17 25C17 29.406433 20.593567 33 25 33C29.406433 33 33 29.406433 33 25C33 20.593567 29.406433 17 25 17ZM25 19C28.325553 19 31 21.674447 31 25C31 28.325553 28.325553 31 25 31C21.674447 31 19 28.325553 19 25C19 21.674447 21.674447 19 25 19Z" fill="currentColor" fill-rule="evenodd" />
+    </svg>
+  )
+}
 
 export default function Home() {
   const [activeProject, setActiveProject] = useState(0)
@@ -48,9 +85,10 @@ export default function Home() {
             and organize leads, automate follow-up, and build systems ready to grow.
           </p>
           <div className="actions">
-            <a className="btn" href="#plans">Book Consultation</a>
+            <a className="btn" href="#plans">Explore support plans</a>
             <a className="btn ghost" href="#services">Explore GHL services</a>
           </div>
+          
         </section>
 
         <section id="about" className="section home-about">
@@ -107,9 +145,11 @@ export default function Home() {
             <Link className="btn ghost about-link" to="/services">Explore our services</Link>
           </div>
           <ol className="home-service-grid">
-            {SERVICES.map(([title, text], index) => (
+            {SERVICES.map(([title, text, icon]) => (
               <li className="home-service-card" key={title}>
-                <span className="home-service-number">0{index + 1}</span>
+                <div className="home-service-card-top">
+                  <ServiceIcon name={icon} />
+                </div>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </li>
@@ -147,7 +187,7 @@ export default function Home() {
                 <ul>
                   {item.features.map((feature) => <li key={feature}>{feature}</li>)}
                 </ul>
-                <ConsultationBookingButton packageName={item.name} />
+                <ConsultationBookingButton packageName={item.name} packagePrice={item.price} />
               </article>
             ))}
           </div>

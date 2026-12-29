@@ -65,7 +65,7 @@ export default function Navbar({ currentPage = 'home' }) {
               {label}
             </Link>
           ))}
-          <Link className="btn small" to="/#plans" onClick={() => setMenuOpen(false)}>Get started</Link>
+       
         </nav>
       </header>
     </>
